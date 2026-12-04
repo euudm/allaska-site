@@ -16,7 +16,7 @@ export default function Projetos() {
           </div>
           <p className="max-w-[360px] text-[var(--ink-soft)]">
             <span className="pointer-coarse:hidden">Passe o mouse para ver a página inteira.</span>
-            <span className="hidden pointer-coarse:inline">Cada página rola sozinha dentro da janela.</span> Todos são clientes reais, com o site funcionando agora.
+            <span className="hidden pointer-coarse:inline">Cada página rola sozinha dentro da janela.</span> Clientes e projetos autorais, todos funcionando agora.
           </p>
         </div>
 

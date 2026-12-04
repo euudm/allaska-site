@@ -1,6 +1,6 @@
 /**
- * Só clientes reais com site entregue e no ar. As imagens são capturas da página inteira
- * (public/midia/projetos/*.webp); para atualizar, capture de novo e substitua o arquivo.
+ * Clientes reais e projetos autorais, todos no ar. As imagens são telas capturadas e emendadas
+ * (public/midia/projetos/*.webp, 1000x625 por tela); para atualizar, capture de novo e substitua o arquivo.
  */
 export type Project = {
   slug: string
@@ -13,27 +13,51 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: 'physical-tiger',
-    name: 'Physical Tiger',
-    niche: 'Artes marciais · Osasco, SP',
-    description: 'Programas, professores e aula experimental a um toque do WhatsApp.',
-    url: 'https://physicaltiger.com.br/',
-    domain: 'physicaltiger.com.br',
+    slug: 'la-music',
+    name: 'LA Music',
+    niche: 'Produtora de videoclipe e publicidade',
+    description: 'Uma lente que se monta, abre o diafragma e leva o visitante para dentro do estúdio, até o pedido de orçamento.',
+    url: 'https://la-music.tayson-team.workers.dev/',
+    domain: 'la-music.tayson-team.workers.dev',
   },
   {
-    slug: 'diesel-frunquins',
-    name: 'Oficina Diesel Frunquins',
-    niche: 'Socorro mecânico 24h · caminhões e vans',
-    description: 'Equipes móveis que vão até o caminhão parado na estrada, com central no WhatsApp 24 horas.',
-    url: 'https://melodic-narwhal-47d6bb.netlify.app/',
-    domain: 'melodic-narwhal-47d6bb.netlify.app',
+    slug: 'pacci-planejados',
+    name: 'Pacci Planejados',
+    niche: 'Móveis planejados',
+    description: 'O móvel se monta peça por peça na rolagem, e o cliente escolhe o acabamento vendo o resultado na hora.',
+    url: 'https://pacci-planejados.tayson-team.workers.dev/',
+    domain: 'pacci-planejados.tayson-team.workers.dev',
   },
   {
-    slug: 'prorod',
-    name: 'Prorod',
-    niche: 'Injeção eletrônica e diagnóstico · Taboão da Serra, SP',
-    description: 'Diagnóstico por scanner, injeção eletrônica e revisão para importados e nacionais, com agendamento pelo WhatsApp.',
-    url: 'https://phenomenal-banoffee-5b32dd.netlify.app/',
-    domain: 'phenomenal-banoffee-5b32dd.netlify.app',
+    slug: 'revive-decor',
+    name: 'revivè decor',
+    niche: 'Reforma completa de studios · São Paulo, SP',
+    description: 'Um studio vazio ganha piso, parede e móveis enquanto a página desce, e as obras reais voltam a ter cor.',
+    url: 'https://revive-decor.tayson-team.workers.dev/',
+    domain: 'revive-decor.tayson-team.workers.dev',
+  },
+  {
+    slug: 'dobraria',
+    name: 'Dobraria',
+    niche: 'Livraria independente · projeto autoral',
+    description: 'Uma folha em branco vira livro, cai no meio de mil outros e chega à estante do leitor.',
+    url: 'https://dobraria.tayson-team.workers.dev/',
+    domain: 'dobraria.tayson-team.workers.dev',
+  },
+  {
+    slug: 'ryu',
+    name: 'RYŪ',
+    niche: 'Ateliê de tatuagem oriental · projeto autoral',
+    description: 'O dragão nasce no papel, ganha cor e vai para a pele, com parede de flash e agendamento pelo WhatsApp.',
+    url: 'https://ryu.tayson-team.workers.dev/',
+    domain: 'ryu.tayson-team.workers.dev',
+  },
+  {
+    slug: 'engobe',
+    name: 'Engobe',
+    niche: 'Estúdio de cerâmica · projeto autoral',
+    description: 'Do barro ao vaso em 21 dias, com esmaltes para testar e um vaso montado sob medida que vira pedido.',
+    url: 'https://engobe.tayson-team.workers.dev/',
+    domain: 'engobe.tayson-team.workers.dev',
   },
 ]
