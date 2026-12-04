@@ -1,6 +1,7 @@
 /**
- * Clientes reais e projetos autorais, todos no ar. As imagens são telas capturadas e emendadas
- * (public/midia/projetos/*.webp, 1000x625 por tela); para atualizar, capture de novo e substitua o arquivo.
+ * Clientes reais e projetos autorais, todos no ar. Cada um tem a gravação do site rolando
+ * (public/midia/projetos/<slug>.mp4, 960x600, ~20 s em loop) e o pôster (<slug>.webp, 1º quadro).
+ * Gravado com Chrome headless + GPU (Page.startScreencast) rolando com a roda do mouse.
  */
 export type Project = {
   slug: string

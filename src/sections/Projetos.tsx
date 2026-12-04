@@ -15,8 +15,7 @@ export default function Projetos() {
             </h2>
           </div>
           <p className="max-w-[360px] text-[var(--ink-soft)]">
-            <span className="pointer-coarse:hidden">Passe o mouse para ver a página inteira.</span>
-            <span className="hidden pointer-coarse:inline">Cada página rola sozinha dentro da janela.</span> Clientes e projetos autorais, todos funcionando agora.
+            Cada janela mostra o site rodando de verdade, do jeito que o visitante vê. Clientes e projetos autorais, todos no ar agora.
           </p>
         </div>
 
@@ -31,7 +30,7 @@ export default function Projetos() {
                 data-umami-event={`projeto-${p.slug}`}
                 aria-label={`${p.domain}, site da ${p.name}, abre em nova aba`}
               >
-                <BrowserMockup image={`/midia/projetos/${p.slug}.webp`} alt="" domain={p.domain} />
+                <BrowserMockup video={`/midia/projetos/${p.slug}.mp4`} poster={`/midia/projetos/${p.slug}.webp`} domain={p.domain} />
               </a>
               <div className="min-w-0 lg:col-span-4">
                 <span className="outline-num block text-[clamp(72px,7vw,120px)]" aria-hidden="true">

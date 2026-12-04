@@ -358,20 +358,6 @@ html.m3d.m3d-live #inicio .hero-still::after {
   background: var(--color-graphite);
   box-shadow: 0 50px 120px -30px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.02);
 }
-.mockup-page {
-  transform: translateY(0);
-  transition: transform 1.4s var(--ease-out-expo);
-}
-.mockup:hover .mockup-page {
-  transform: translateY(calc(-1 * var(--dist)));
-  transition: transform var(--dur) cubic-bezier(0.45, 0.05, 0.4, 1);
-}
-.mockup-screen.is-autoscroll .mockup-page {
-  animation: autoscroll calc(var(--dur) * 1.4) cubic-bezier(0.45, 0.05, 0.4, 1) 0.6s infinite alternate;
-}
-@keyframes autoscroll {
-  to { transform: translateY(calc(-1 * var(--dist))); }
-}
 
 /* fundadores: P&B que ganha cor */
 .founder-photo img {

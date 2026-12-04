@@ -1,34 +1,33 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { prefersReducedMotion } from '../lib/device'
 
-type Props = { image: string; alt: string; domain: string }
+type Props = { video: string; poster: string; domain: string }
 
 /**
- * Janela de navegador com a página do cliente dentro. No hover a página rola até o fim;
- * em tela de toque ela rola sozinha enquanto estiver visível. Tilt 3D sutil com o mouse.
+ * Janela de navegador com a gravação do site do cliente rodando dentro (rolagem, 3D e animações reais).
+ * O vídeo só baixa e toca enquanto a janela está na tela; com "reduzir movimento" fica só o pôster.
+ * Tilt 3D sutil com o mouse.
  */
-export default function BrowserMockup({ image, alt, domain }: Props) {
+export default function BrowserMockup({ video, poster, domain }: Props) {
   const card = useRef<HTMLDivElement>(null)
-  const screen = useRef<HTMLDivElement>(null)
-  const img = useRef<HTMLImageElement>(null)
-  const [dist, setDist] = useState(0)
+  const vid = useRef<HTMLVideoElement>(null)
 
-  // quanto a imagem pode rolar dentro da tela do mockup
+  // toca só quando visível (economiza dados e GPU com 6 vídeos na página)
   useEffect(() => {
-    const measure = () => {
-      if (!img.current || !screen.current) return
-      setDist(Math.max(0, img.current.offsetHeight - screen.current.offsetHeight))
-    }
-    const node = img.current
-    node?.addEventListener('load', measure)
-    const ro = new ResizeObserver(measure)
-    if (screen.current) ro.observe(screen.current)
-    measure()
-    return () => {
-      node?.removeEventListener('load', measure)
-      ro.disconnect()
-    }
+    const v = vid.current
+    if (!v || prefersReducedMotion()) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (v.preload !== 'auto') v.preload = 'auto'
+          v.play().catch(() => {})
+        } else v.pause()
+      },
+      { threshold: 0.35 },
+    )
+    io.observe(v)
+    return () => io.disconnect()
   }, [])
 
   // tilt: só com mouse de verdade
@@ -55,17 +54,8 @@ export default function BrowserMockup({ image, alt, domain }: Props) {
     }
   }, [])
 
-  // toque: rola sozinho em loop enquanto está na tela
-  useEffect(() => {
-    const el = screen.current
-    if (!el || window.matchMedia('(pointer: fine)').matches || prefersReducedMotion()) return
-    const io = new IntersectionObserver(([e]) => el.classList.toggle('is-autoscroll', e.isIntersecting), { threshold: 0.5 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
   return (
-    <div ref={card} className="mockup will-change-transform" style={{ ['--dist' as string]: `${dist}px`, ['--dur' as string]: `${Math.max(3, dist / 260)}s` }}>
+    <div ref={card} className="mockup will-change-transform">
       <div className="flex items-center gap-3 border-b border-[var(--line)] bg-[#16161b] px-4 py-3">
         <span className="flex shrink-0 gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-[rgb(242_240_235/0.16)]" />
@@ -81,8 +71,19 @@ export default function BrowserMockup({ image, alt, domain }: Props) {
         </span>
         <span className="hidden w-[42px] shrink-0 sm:block" aria-hidden="true" />
       </div>
-      <div ref={screen} className="mockup-screen relative aspect-[16/10] overflow-hidden bg-[var(--color-graphite)]">
-        <img ref={img} src={image} alt={alt} loading="lazy" decoding="async" className="mockup-page absolute top-0 left-0 w-full" />
+      <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-graphite)]">
+        <video
+          ref={vid}
+          src={video}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          disablePictureInPicture
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       </div>
     </div>
   )
